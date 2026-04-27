@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAIE A Level Inorganic Chemistry — Revision Flashcards</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f5f0;--surface:#fff;--surface2:#f0ede6;--border:#d8d3c8;
+  --text:#1a1815;--text2:#6b6560;--text3:#9e9890;
+  --accent:#2d4a3e;--accent-light:#e8f0ed;
+  --correct:#1a6b3a;--correct-bg:#e6f5ec;--correct-border:#7ac99a;
+  --partial:#7a5a00;--partial-bg:#fdf3d6;--partial-border:#e0c060;
+  --wrong:#8b1a1a;--wrong-bg:#fdeaea;--wrong-border:#e07070;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* NAV */
+.nav-tabs{background:var(--accent);display:flex;padding:0 2rem}
+.nav-tab{padding:14px 22px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif;letter-spacing:.02em}
+.nav-tab:hover{color:rgba(255,255,255,.8)}
+.nav-tab.active{color:#fff;border-bottom-color:#fff}
+
+/* HEADER */
+header{background:var(--accent);color:#fff;padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(255,255,255,.07)}
+header::after{content:'';position:absolute;bottom:-80px;left:30%;width:300px;height:300px;border-radius:50%;border:50px solid rgba(255,255,255,.04)}
+.header-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+header h1{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:400;line-height:1.15;margin-bottom:.4rem;position:relative;z-index:1}
+header p{font-size:13px;color:rgba(255,255,255,.6);position:relative;z-index:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:1.25rem;position:relative;z-index:1}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.7)}
+.legend-badge{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.lb-as{background:#e8edf5;color:#1a2540}
+.lb-al{background:#f5e8e8;color:#401a1a}
+
+/* CONTROLS */
+.controls{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:50}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-wrap{flex:1;min-width:180px;position:relative}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none}
+.search-wrap input{width:100%;padding:7px 12px 7px 36px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s}
+.search-wrap input:focus{border-color:var(--accent)}
+
+/* BROWSE */
+main{padding:1.5rem 2rem 4rem;max-width:1100px;margin:0 auto}
+.count-bar{font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:1.25rem}
+.topic-section{margin-bottom:1.75rem}
+.topic-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.topic-header>span{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.topic-divider{flex:1;height:1px;background:var(--border)}
+.level-tag{padding:2px 8px;border-radius:10px;font-size:10px;font-family:'DM Mono',monospace;font-weight:500}
+.level-as{background:#e8edf5;color:#1a2540}
+.level-al{background:#f5e8e8;color:#401a1a}
+.cards-grid{display:flex;flex-wrap:wrap;gap:6px}
+.card-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;cursor:pointer;transition:all .15s;user-select:none;max-width:420px}
+.card-pill:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-1px);box-shadow:0 2px 8px rgba(45,74,62,.1)}
+.card-pill-q{flex:1;line-height:1.4}
+.no-results{font-size:14px;color:var(--text3);padding:2rem 0;font-style:italic}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,24,21,.7);z-index:200;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(2px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:12px;border:1px solid var(--border);max-width:600px;width:100%;overflow:hidden;animation:modalIn .18s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.modal-header{background:var(--accent);padding:1.25rem 1.5rem 1rem;position:relative}
+.modal-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:16px;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.modal-close:hover{background:rgba(255,255,255,.25)}
+.modal-topic{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+.modal-question{font-family:'DM Serif Display',serif;font-size:1.2rem;font-weight:400;color:#fff;line-height:1.35}
+.modal-body{padding:1.25rem 1.5rem;max-height:60vh;overflow-y:auto}
+.ans-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.ans-text{font-size:14px;line-height:1.7;color:var(--text)}
+.ans-text b{color:var(--accent)}
+.ans-text .explain{background:#f0ede6;border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0;margin:8px 0;font-size:13.5px;color:var(--text2)}
+.ans-text .eq{display:block;font-family:'DM Mono',monospace;font-size:13px;background:#f5f3ef;padding:5px 10px;border-radius:4px;margin:3px 0;color:#2a3e6e}
+.ans-text .obs{font-size:12px;color:#7a5a00;font-style:italic;margin-left:8px}
+.ans-text .cond{font-size:12px;color:var(--text3);font-style:italic;margin-left:8px}
+.modal-nav{display:flex;justify-content:space-between;padding:1rem 1.5rem;border-top:1px solid var(--border);background:var(--surface2)}
+.modal-nav-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.modal-nav-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.modal-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.modal-counter{font-size:12px;font-family:'DM Mono',monospace;color:var(--text3);align-self:center}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* TEST CONTAINER */
+.test-container{max-width:740px;margin:0 auto;padding:2rem 2rem 4rem}
+
+/* SETUP */
+.test-setup h2{font-family:'DM Serif Display',serif;font-size:1.6rem;font-weight:400;margin-bottom:.4rem}
+.test-setup>p{color:var(--text2);font-size:14px;margin-bottom:2rem}
+.setup-section{margin-bottom:1.75rem}
+.setup-label{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.setup-options{display:flex;flex-wrap:wrap;gap:8px}
+.setup-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.setup-btn:hover{border-color:var(--accent);color:var(--accent)}
+.setup-btn.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.topic-select-grid{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;padding-right:4px}
+.topic-checkbox{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:all .15s;user-select:none}
+.topic-checkbox:hover{border-color:var(--accent)}
+.topic-checkbox.checked{border-color:var(--accent);background:var(--accent-light)}
+.topic-check-box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);background:var(--surface);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.topic-checkbox.checked .topic-check-box{background:var(--accent);border-color:var(--accent)}
+.topic-check-box svg{display:none}
+.topic-checkbox.checked .topic-check-box svg{display:block}
+.topic-check-name{font-size:13px;flex:1}
+.topic-check-count{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.select-all-row{display:flex;gap:8px;margin-bottom:10px}
+.select-small-btn{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.select-small-btn:hover{border-color:var(--accent);color:var(--accent)}
+.start-test-btn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;margin-top:.5rem}
+.start-test-btn:hover{background:#1e3329}
+.start-test-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* QUIZ */
+.quiz-screen{display:none}
+.quiz-screen.active{display:block}
+.quiz-progress-bar-wrap{background:var(--border);border-radius:4px;height:4px;margin-bottom:1.5rem;overflow:hidden}
+.quiz-progress-bar{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.quiz-counter{font-size:12px;font-family:'DM Mono',monospace;color:var(--text3)}
+.quiz-score-live{font-size:12px;font-family:'DM Mono',monospace;color:var(--text2)}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.25rem}
+.quiz-topic-tag{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem}
+.quiz-term{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;color:var(--text);line-height:1.3;margin-bottom:.4rem}
+.quiz-term b{color:var(--accent)}
+.quiz-textarea{width:100%;min-height:90px;padding:14px 16px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;line-height:1.6;resize:vertical;outline:none;transition:border-color .15s;margin-bottom:1rem}
+.quiz-textarea:focus{border-color:var(--accent)}
+.quiz-textarea:disabled{opacity:.7}
+.quiz-actions{display:flex;gap:10px}
+.btn-submit{flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-submit:hover{background:#1e3329}
+.btn-skip{padding:12px 18px;background:transparent;color:var(--text2);border:1px solid var(--border);border-radius:8px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-skip:hover{border-color:var(--text);color:var(--text)}
+.btn-next{flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:none}
+.btn-next:hover{background:#1e3329}
+.keyboard-hint{font-size:11px;color:var(--text3);text-align:right;margin-top:6px;font-family:'DM Mono',monospace}
+
+/* FEEDBACK */
+.feedback-panel{border-radius:10px;border:1.5px solid;padding:1.25rem;margin-bottom:1rem;display:none;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.feedback-panel.correct{background:var(--correct-bg);border-color:var(--correct-border)}
+.feedback-panel.partial{background:var(--partial-bg);border-color:var(--partial-border)}
+.feedback-panel.wrong{background:var(--wrong-bg);border-color:var(--wrong-border)}
+.feedback-panel.skipped{background:var(--surface2);border-color:var(--border)}
+.feedback-verdict{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.feedback-panel.correct .feedback-verdict{color:var(--correct)}
+.feedback-panel.partial .feedback-verdict{color:var(--partial)}
+.feedback-panel.wrong .feedback-verdict{color:var(--wrong)}
+.feedback-panel.skipped .feedback-verdict{color:var(--text2)}
+.feedback-model-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.feedback-model{font-size:13.5px;line-height:1.65;color:var(--text)}
+.feedback-model b{color:var(--accent)}
+.feedback-model .eq{display:block;font-family:'DM Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.6);padding:4px 9px;border-radius:3px;margin:3px 0}
+.feedback-model .explain{background:rgba(255,255,255,.5);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 5px 5px 0;margin:6px 0;font-size:13px}
+.feedback-model .obs{font-size:12px;font-style:italic;color:var(--partial);margin-left:6px}
+.feedback-model .cond{font-size:12px;font-style:italic;color:var(--text3);margin-left:6px}
+
+/* RESULTS */
+.results-screen{display:none}
+.results-screen.active{display:block}
+.results-hero{background:var(--accent);color:#fff;border-radius:12px;padding:2rem;margin-bottom:1.5rem;text-align:center;position:relative;overflow:hidden}
+.results-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;border:30px solid rgba(255,255,255,.08)}
+.results-score-big{font-family:'DM Serif Display',serif;font-size:3.5rem;font-weight:400;line-height:1;margin-bottom:.25rem}
+.results-score-label{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:1.25rem}
+.results-bars{display:flex;justify-content:center;gap:28px}
+.results-bar-item{text-align:center}
+.results-bar-num{font-size:1.5rem;font-weight:600}
+.results-bar-lbl{font-size:11px;color:rgba(255,255,255,.5);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.results-bar-num.c{color:#7ac99a}
+.results-bar-num.p{color:#e0c060}
+.results-bar-num.w{color:#e07070}
+.results-bar-num.s{color:rgba(255,255,255,.35)}
+.results-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.result-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.result-item-header{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer}
+.result-verdict-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.rv-correct{background:var(--correct)}
+.rv-partial{background:#e0c060}
+.rv-wrong{background:var(--wrong)}
+.rv-skipped{background:var(--text3)}
+.result-term{font-size:14px;font-weight:500;flex:1}
+.result-chevron{font-size:18px;color:var(--text3);transition:transform .2s}
+.result-item.open .result-chevron{transform:rotate(180deg)}
+.result-detail{display:none;padding:0 16px 14px;border-top:1px solid var(--border)}
+.result-item.open .result-detail{display:block}
+.your-answer-box{font-size:13px;color:var(--text2);background:var(--bg);padding:10px 12px;border-radius:6px;margin:10px 0 8px;line-height:1.55;font-style:italic}
+.model-answer-box{font-size:13px;color:var(--text);background:var(--accent-light);padding:10px 12px;border-radius:6px;border-left:3px solid var(--accent);line-height:1.55}
+.model-answer-box .eq{display:block;font-family:'DM Mono',monospace;font-size:12px;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:3px;margin:2px 0}
+.small-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.results-actions{display:flex;gap:10px}
+.btn-retry{flex:1;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-retry:hover{background:#1e3329}
+.btn-new-test{flex:1;padding:13px;background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-new-test:hover{background:var(--accent-light)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">CAIE A Level Chemistry</div>
+  <h1>Inorganic Chemistry</h1>
+  <p>72 flashcards across 6 topics — Period 3, Groups 2 &amp; 17, Nitrogen &amp; Sulfur, Transition Elements</p>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-badge lb-as">AS</span> AS Level topics</div>
+    <div class="legend-item"><span class="legend-badge lb-al">A2</span> A Level topics</div>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchPage('browse',this)">Browse</button>
+  <button class="nav-tab" onclick="switchPage('test',this)">Test yourself</button>
+</div>
+
+<!-- BROWSE PAGE -->
+<div class="page active" id="page-browse">
+  <div class="controls">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">All topics</button>
+    <button class="filter-btn" data-filter="as" onclick="setFilter(this,'as')">AS Level</button>
+    <button class="filter-btn" data-filter="al" onclick="setFilter(this,'al')">A Level</button>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search questions or answers…" oninput="renderBrowse()">
+    </div>
+  </div>
+  <main>
+    <div class="count-bar" id="countBar"></div>
+    <div id="output"></div>
+  </main>
+</div>
+
+<!-- TEST PAGE -->
+<div class="page" id="page-test">
+  <div class="test-container">
+    <div class="test-setup" id="test-setup">
+      <h2>Test yourself</h2>
+      <p>Choose your options and start a timed practice session.</p>
+
+      <div class="setup-section">
+        <div class="setup-label">Mode</div>
+        <div class="setup-options">
+          <button class="setup-btn selected" data-mode="random" onclick="selectMode(this,'random')">All cards (random)</button>
+          <button class="setup-btn" data-mode="topic" onclick="selectMode(this,'topic')">By topic</button>
+        </div>
+      </div>
+
+      <div class="setup-section" id="topic-select-section" style="display:none">
+        <div class="setup-label">Choose Topics</div>
+        <div class="select-all-row">
+          <button class="select-small-btn" onclick="selectAllTopics(true)">Select all</button>
+          <button class="select-small-btn" onclick="selectAllTopics(false)">Clear all</button>
+        </div>
+        <div class="topic-select-grid" id="topicSelectGrid"></div>
+      </div>
+
+      <div class="setup-section">
+        <div class="setup-label">Number of questions</div>
+        <div class="setup-options">
+          <button class="setup-btn selected" data-count="10" onclick="selectCount(this,10)">10</button>
+          <button class="setup-btn" data-count="20" onclick="selectCount(this,20)">20</button>
+          <button class="setup-btn" data-count="36" onclick="selectCount(this,36)">36</button>
+          <button class="setup-btn" data-count="all" onclick="selectCount(this,'all')">All (72)</button>
+        </div>
+      </div>
+
+      <button class="start-test-btn" id="startTestBtn" onclick="startTest()">Start Test →</button>
+    </div>
+
+    <!-- Quiz -->
+    <div id="quiz-screen" class="quiz-screen">
+      <div class="quiz-progress-bar-wrap"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div class="quiz-meta">
+        <span class="quiz-counter" id="quizCounter"></span>
+        <span class="quiz-score-live" id="quizScoreLive"></span>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-topic-tag" id="quizTopicTag"></div>
+        <div class="quiz-term" id="quizTerm"></div>
+      </div>
+      <textarea class="quiz-textarea" id="quizTextarea" placeholder="Type your answer here…" rows="4"></textarea>
+      <div id="feedbackPanel" class="feedback-panel">
+        <div class="feedback-verdict" id="feedbackVerdict"></div>
+        <div class="feedback-model-label">Model answer</div>
+        <div class="feedback-model" id="feedbackModel"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn-skip" id="btnSkip" onclick="skipCard()">Skip</button>
+        <button class="btn-submit" id="btnSubmit" onclick="submitAnswer()">Check answer</button>
+        <button class="btn-next" id="btnNext" onclick="nextCard()">Next →</button>
+      </div>
+      <div class="keyboard-hint">Ctrl + Enter to submit / next</div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-screen" class="results-screen">
+      <div class="results-hero">
+        <div class="results-score-big" id="resultsPct"></div>
+        <div class="results-score-label">overall score</div>
+        <div class="results-bars">
+          <div class="results-bar-item"><div class="results-bar-num c" id="resCorrect">0</div><div class="results-bar-lbl">Correct</div></div>
+          <div class="results-bar-item"><div class="results-bar-num p" id="resPartial">0</div><div class="results-bar-lbl">Partial</div></div>
+          <div class="results-bar-item"><div class="results-bar-num w" id="resWrong">0</div><div class="results-bar-lbl">Wrong</div></div>
+          <div class="results-bar-item"><div class="results-bar-num s" id="resSkipped">0</div><div class="results-bar-lbl">Skipped</div></div>
+        </div>
+      </div>
+      <div class="results-list" id="resultsList"></div>
+      <div class="results-actions">
+        <button class="btn-retry" onclick="retryMissed()">Retry missed &amp; skipped</button>
+        <button class="btn-new-test" onclick="showSetup()">New test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-topic" id="mTopic"></div>
+      <div class="modal-question" id="mQuestion"></div>
+    </div>
+    <div class="modal-body">
+      <div class="ans-label">Answer</div>
+      <div class="ans-text" id="mAnswer"></div>
+    </div>
+    <div class="modal-nav">
+      <button class="modal-nav-btn" id="mPrev" onclick="modalNav(-1)">← Prev</button>
+      <span class="modal-counter" id="mCounter"></span>
+      <button class="modal-nav-btn" id="mNext" onclick="modalNav(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {
+    topic: "Topic 9 · Period 3",
+    level: "as",
+    cards: [
+      {q:"What is the trend in <b>atomic radius</b> across Period 3, and why?",a:"<b>Decreases</b> from Na → Cl.<br><div class='explain'>As atomic number increases across the period, nuclear charge increases while electron shielding stays the same. The outer electrons are pulled closer to the nucleus, shrinking the radius.</div>(Ar has no comparable covalent/metallic radius.)"},
+      {q:"How does <b>ionic radius</b> vary across Period 3?",a:"<b>Cations</b> (Na⁺ → Al³⁺): ionic radius <b>decreases</b> — electrons lost, but proton count rises → stronger pull inward.<br><br><b>Anions</b> (Si⁴⁻ → Cl⁻): ionic radius <b>increases</b> — extra electrons gained, more e⁻ than protons → weaker nuclear pull, ions expand."},
+      {q:"Explain the trend in <b>melting point</b> across Period 3.",a:"<b>Na → Al</b>: giant metallic structure. Melting point increases as more delocalised electrons per atom strengthen metallic bonding.<br><b>Si</b>: giant covalent lattice → very high m.p.<br><b>P₄, S₈, Cl₂</b>: simple molecules — m.p. depends on van der Waals forces (S₈ > P₄ > Cl₂, more electrons → stronger forces).<br><b>Ar</b>: monatomic, weakest vdW → lowest m.p."},
+      {q:"Explain the trend in <b>electrical conductivity</b> across Period 3.",a:"<b>Na → Al</b>: conductivity increases — metallic; more delocalised electrons carry charge.<br><b>Si → Cl, Ar</b>: covalent/monatomic — <b>no free charged particles</b> → non-conductors."},
+      {q:"What are the exceptions to the general increase in <b>first ionisation energy</b> across Period 3, and why?",a:"<b>Al &lt; Mg</b>: Al's outer electron is in the higher-energy 3p subshell (more shielded by 3s electrons) → easier to remove.<br><b>S &lt; P</b>: S is first to have a paired 3p electron; electron–electron repulsion in the pair makes it easier to remove one."},
+      {q:"Give equations for Period 3 elements reacting with <b>oxygen</b>.",a:"<span class='eq'>4Na + O₂ → 2Na₂O</span><span class='eq'>2Mg + O₂ → 2MgO</span><span class='eq'>4Al + 3O₂ → 2Al₂O₃</span><span class='eq'>Si + O₂ → SiO₂</span><span class='eq'>P₄ + 5O₂ → P₄O₁₀</span><span class='eq'>S + O₂ → SO₂ then 2SO₂ + O₂ → 2SO₃</span>Cl₂ and Ar: <b>do not react</b> with O₂."},
+      {q:"Give equations for Period 3 elements reacting with <b>chlorine</b>.",a:"<span class='eq'>2Na + Cl₂ → 2NaCl</span><span class='eq'>Mg + Cl₂ → MgCl₂</span><span class='eq'>2Al + 3Cl₂ → 2AlCl₃</span><span class='eq'>Si + 2Cl₂ → SiCl₄</span><span class='eq'>P₄ + 10Cl₂ → 4PCl₅</span>"},
+      {q:"How do Period 3 <b>oxides</b> react with water? Give equations and approximate pH.",a:"<span class='eq'>Na₂O + H₂O → 2NaOH</span> <span class='obs'>pH ≈ 14 (strongly basic)</span><span class='eq'>MgO + H₂O → Mg(OH)₂</span> <span class='obs'>pH ≈ 9 (sparingly soluble)</span>Al₂O₃: <b>no reaction</b> with water at room temperature.<br>SiO₂: <b>no reaction</b> (giant covalent, too stable).<br><span class='eq'>P₄O₁₀ + 6H₂O → 4H₃PO₄</span> <span class='obs'>acidic</span><span class='eq'>SO₂ + H₂O → H₂SO₃</span> <span class='obs'>acidic</span><span class='eq'>SO₃ + H₂O → H₂SO₄</span> <span class='obs'>strongly acidic</span>"},
+      {q:"Which Period 3 oxide is <b>amphoteric</b> and what reactions show this?",a:"<b>Al₂O₃</b> is amphoteric.<br>With acid: <span class='eq'>Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O</span>With base (hot conc. NaOH): <span class='eq'>Al₂O₃ + 2NaOH + 3H₂O → 2NaAl(OH)₄</span>"},
+      {q:"What happens when Period 3 <b>chlorides</b> react with water? Give equations.",a:"NaCl, MgCl₂: <b>dissolve</b> → neutral/near-neutral solution.<br><span class='eq'>AlCl₃ + 6H₂O → [Al(H₂O)₆]³⁺ + 3Cl⁻</span> → equilibrium gives H⁺ (acidic fumes of HCl).<br><span class='eq'>SiCl₄ + 2H₂O → SiO₂ + 4HCl</span><span class='eq'>PCl₅ + 4H₂O → H₃PO₄ + 5HCl</span> (in boiling water)"},
+      {q:"How does the <b>bonding type</b> in Period 3 oxides/chlorides change across the period, and why?",a:"<b>Ionic</b>: Na, Mg (large electronegativity difference with O/Cl).<br><b>Covalent</b>: Si → S (electronegativity difference too small for ion formation).<br><b>Al</b>: forms ionic bonds with O; covalent or ionic with Cl.<br><div class='explain'>As atomic number increases across Period 3, the elements become more electronegative, reducing the electronegativity difference with O and Cl until covalent bonding dominates.</div>"},
+      {q:"How can you deduce <b>ionic vs covalent bonding</b> in a chloride from its properties?",a:"<b>Ionic chloride</b>: dissolves in water → solution near pH 7; conducts when molten.<br><b>Covalent chloride</b>: reacts with water → acidic solution + misty HCl fumes; does not conduct when molten."}
+    ]
+  },
+  {
+    topic: "Topic 10 · Group 2",
+    level: "as",
+    cards: [
+      {q:"What is the general trend in <b>reactivity</b> down Group 2 and why?",a:"Reactivity <b>increases</b> down the group.<br><div class='explain'>Ionisation energy decreases because atomic radius increases and electron shielding increases down the group → outer electrons are easier to remove → metals react more readily.</div>"},
+      {q:"Give equations for Group 2 metals reacting with <b>oxygen</b>. What are the flame colours?",a:"<span class='eq'>2Be + O₂ → 2BeO</span> <span class='cond'>(powder only; oxide coat inhibits reaction)</span><span class='eq'>2Mg + O₂ → 2MgO</span> <span class='obs'>Bright white flame</span><span class='eq'>2Ca + O₂ → 2CaO</span> <span class='obs'>Orange/red flame</span><span class='eq'>2Sr + O₂ → 2SrO</span> <span class='obs'>Red flame (reluctant to start)</span><span class='eq'>2Ba + O₂ → 2BaO</span> <span class='obs'>Green flame</span>"},
+      {q:"Give equations for Group 2 metals reacting with <b>water</b>.",a:"<span class='eq'>Be + H₂O → BeO + H₂</span> <span class='cond'>(steam only, very high temp)</span><span class='eq'>Mg + 2H₂O → Mg(OH)₂ + H₂</span> <span class='cond'>(very slow, cold water; coat stops reaction)</span><span class='eq'>Mg + H₂O → MgO + H₂</span> <span class='cond'>(steam)</span><span class='eq'>Ca + 2H₂O → Ca(OH)₂ + H₂</span><span class='eq'>Sr + 2H₂O → Sr(OH)₂ + H₂</span><span class='eq'>Ba + 2H₂O → Ba(OH)₂ + H₂</span>Reactivity increases: Be (steam only) → Ba (vigorous cold water)."},
+      {q:"How do Group 2 metals react with <b>dilute HCl</b>? General equation?",a:"General: <span class='eq'>X + 2HCl → XCl₂ + H₂</span>e.g. <span class='eq'>Ca + 2HCl → CaCl₂ + H₂</span>Reactions become <b>more vigorous</b> down the group."},
+      {q:"How do Group 2 metals react with <b>dilute H₂SO₄</b>? Why does vigour NOT increase down the group?",a:"General: <span class='eq'>X + H₂SO₄ → XSO₄ + H₂</span>e.g. <span class='eq'>Mg + H₂SO₄ → MgSO₄ + H₂</span><div class='explain'>Ca, Sr, Ba produce <b>insoluble sulfates</b> which coat the metal and stop the reaction. So vigour does NOT increase down the group — reactions stop once the insoluble layer forms.</div>"},
+      {q:"How do Group 2 <b>oxides</b> react with water? Give equations and pH values.",a:"<span class='eq'>MgO + H₂O → Mg(OH)₂</span> <span class='obs'>pH ≈ 9 (sparingly soluble)</span><span class='eq'>CaO + H₂O → Ca(OH)₂</span> <span class='obs'>pH ≈ 12 (exothermic; CaO = quicklime, Ca(OH)₂ = slaked lime)</span>SrO and BaO react similarly, producing increasingly soluble hydroxides → higher pH. Be <b>does not react</b>."},
+      {q:"How do Group 2 oxides/hydroxides react with <b>dilute acids</b>? General equations.",a:"Oxides: <span class='eq'>XO + 2HCl → XCl₂ + H₂O</span><span class='eq'>XO + H₂SO₄ → XSO₄ + H₂O</span>Hydroxides: <span class='eq'>X(OH)₂ + 2HCl → XCl₂ + 2H₂O</span><span class='obs'>Reactions with H₂SO₄ are hindered for Ca/Sr/Ba due to insoluble sulfate coating.</span>"},
+      {q:"How do Group 2 <b>carbonates</b> react with dilute acids?",a:"<span class='eq'>XCO₃ + 2HCl → XCl₂ + H₂O + CO₂</span><span class='eq'>XCO₃ + H₂SO₄ → XSO₄ + H₂O + CO₂</span><span class='obs'>CO₂ gas produced (colourless). Reaction with H₂SO₄ stops for Ca/Sr/Ba due to insoluble sulfate layer.</span>"},
+      {q:"Thermal decomposition of Group 2 <b>nitrates</b> — equation and observations.",a:"<span class='eq'>2X(NO₃)₂ → 2XO + 4NO₂ + O₂</span><div class='obs'>White solid → brown gas (NO₂) + colourless gas (O₂).</div>Nitrates become <b>more thermally stable</b> down the group (need stronger heating)."},
+      {q:"Thermal decomposition of Group 2 <b>carbonates</b> — equation and observations.",a:"<span class='eq'>XCO₃ → XO + CO₂</span><div class='obs'>White solid → white solid + colourless gas (CO₂).</div>Carbonates become <b>more thermally stable</b> down the group."},
+      {q:"<b>Explain</b> why Group 2 nitrates and carbonates become <b>more thermally stable</b> down the group.",a:"<div class='explain'>Smaller cations at the top of the group have <b>higher charge density</b> → greater polarising power → the large anion (CO₃²⁻ or NO₃⁻) is more distorted/polarised → bonds break more easily at lower temperatures. Larger cations down the group are poorer at polarising, so more heat energy is needed for decomposition → greater thermal stability.</div>"},
+      {q:"What are the <b>solubility trends</b> for Group 2 hydroxides and sulfates?",a:"<b>Hydroxides</b>: solubility <b>increases</b> down the group (Mg(OH)₂ least → Ba(OH)₂ most).<br><b>Sulfates</b>: solubility <b>decreases</b> down the group (MgSO₄ most → BaSO₄ insoluble).<br><span class='obs'>The trends are opposite to each other.</span>"},
+      {q:"<b>Explain</b> why Group 2 <b>hydroxide solubility increases</b> down the group.",a:"<div class='explain'>Going down the group, both lattice enthalpy and hydration enthalpy decrease (larger ions → weaker attractions).<br>For <b>hydroxides</b> (small anion), lattice enthalpy falls <b>faster</b> than hydration enthalpy → ΔH<sub>sol</sub> becomes more negative (more exothermic) → greater solubility.</div>"},
+      {q:"<b>Explain</b> why Group 2 <b>sulfate solubility decreases</b> down the group.",a:"<div class='explain'>For <b>sulfates</b> (large anion), lattice enthalpy falls <b>more slowly</b> than hydration enthalpy down the group → ΔH<sub>sol</sub> becomes more positive (more endothermic) → less soluble.</div>"},
+      {q:"What are the uses of <b>calcium hydroxide and calcium carbonate</b> in agriculture?",a:"Both neutralise acidic soils (crops prefer pH ≈ 6).<br><b>CaCO₃</b> (powdered limestone): cheaper, easier to handle, reacts more slowly.<br><b>Ca(OH)₂</b> (slaked lime): faster-acting but less convenient."}
+    ]
+  },
+  {
+    topic: "Topic 11 · Group 17",
+    level: "as",
+    cards: [
+      {q:"What are the colours and states of the halogens at room temperature?",a:"<b>F₂</b>: pale yellow gas<br><b>Cl₂</b>: green gas<br><b>Br₂</b>: red-brown liquid<br><b>I₂</b>: grey/black solid<br>Colours get <b>darker</b> down the group."},
+      {q:"Explain the trend in <b>volatility</b> of the halogens.",a:"Volatility <b>decreases</b> down the group (boiling points increase).<br><div class='explain'>Larger molecules have more electrons → stronger instantaneous dipole–induced dipole (van der Waals) forces → more energy needed to overcome → lower volatility.</div>"},
+      {q:"Explain the trend in <b>bond strength</b> of halogen molecules (X–X).",a:"Bond strength <b>decreases</b> down the group (F₂ > Cl₂ > Br₂ > I₂).<br><div class='explain'>Halogen atoms get larger → bonding pair is further from both nuclei → more shielded → weaker attraction → easier to break the bond.</div>"},
+      {q:"What is the trend in <b>reactivity as oxidising agents</b> in Group 17 and why?",a:"Oxidising power <b>decreases</b> down the group (Cl₂ > Br₂ > I₂).<br><div class='explain'>Going down the group, atomic radius increases and electron shielding increases → weaker attraction for an incoming electron → harder to gain an electron → less reactive as an oxidising agent.</div>"},
+      {q:"Give the <b>halogen displacement reactions</b> as ionic equations.",a:"<span class='eq'>Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂</span><span class='eq'>Cl₂ + 2I⁻ → 2Cl⁻ + I₂</span><span class='eq'>Br₂ + 2I⁻ → 2Br⁻ + I₂</span>I₂ displaces <b>neither</b> Cl⁻ nor Br⁻.<br><span class='obs'>Rule: a halogen displaces a halide below it in the group.</span>"},
+      {q:"How do halogens react with <b>hydrogen</b>? Give conditions and equation.",a:"General: <span class='eq'>X₂ + H₂ → 2HX</span><b>F₂</b>: explosive, even in cold/dark.<br><b>Cl₂</b>: reacts if lightly heated or in sunlight.<br><b>Br₂</b>: reacts when heated with flame.<br><b>I₂</b>: only partial reaction, even with constant heating: <span class='eq'>I₂ + H₂ ⇌ 2HI</span>"},
+      {q:"What is the trend in <b>thermal stability of hydrogen halides</b> and why?",a:"Thermal stability <b>decreases</b> down the group (HF > HCl > HBr > HI).<br><div class='explain'>Halogen atoms get larger down the group → H–X bond length increases → bonding pair further from nucleus → bond weaker → broken more easily on heating.</div>"},
+      {q:"What is the trend in <b>halide ions as reducing agents</b> and why?",a:"Reducing power <b>increases</b> down the group (I⁻ > Br⁻ > Cl⁻ > F⁻).<br><div class='explain'>Larger ions have greater electron shielding and radius → outer electrons held less tightly → more easily lost → stronger reducing agents.</div>"},
+      {q:"Describe the <b>silver nitrate test</b> for halide ions (including NH₃ confirmation).",a:"Add dilute HNO₃, then AgNO₃(aq): <span class='eq'>Ag⁺(aq) + X⁻(aq) → AgX(s)</span><b>F⁻</b>: no precipitate.<br><b>Cl⁻</b>: <b>white</b> ppt → soluble in <i>dilute</i> NH₃.<br><b>Br⁻</b>: <b>cream</b> ppt → soluble in <i>concentrated</i> NH₃ only.<br><b>I⁻</b>: <b>yellow</b> ppt → insoluble in dilute <i>and</i> concentrated NH₃."},
+      {q:"How do halide ions react with <b>concentrated H₂SO₄</b>? Give equations.",a:"<span class='eq'>NaCl + H₂SO₄ → NaHSO₄ + HCl</span> <span class='cond'>(no further reaction)</span><span class='eq'>NaBr + H₂SO₄ → NaHSO₄ + HBr</span><span class='eq'>2HBr + H₂SO₄ → Br₂ + SO₂ + 2H₂O</span> <span class='obs'>Brown fumes Br₂, choking SO₂</span><span class='eq'>NaI + H₂SO₄ → NaHSO₄ + HI</span><span class='eq'>6HI + SO₂ → H₂S + 3I₂ + 2H₂O</span> <span class='obs'>Rotten-egg smell (H₂S); I⁻ is the strongest reductant</span>"},
+      {q:"Reaction of Cl₂ with <b>cold dilute NaOH</b> — equation, type of reaction, products and uses.",a:"<span class='eq'>Cl₂ + 2NaOH(aq) → NaClO(aq) + NaCl(aq) + H₂O(l)</span><b>Disproportionation</b>: Cl⁰ → Cl⁻ (−1) and Cl⁺ (+1).<br>NaClO = <b>bleach</b> (sodium chlorate(I)) → water treatment, textile bleaching, kills bacteria."},
+      {q:"Reaction of Cl₂ with <b>hot concentrated NaOH</b> — equation and type.",a:"<span class='eq'>3Cl₂ + 6NaOH(aq) → 5NaCl(aq) + NaClO₃(aq) + 3H₂O(l)</span><b>Disproportionation</b>: Cl⁰ → Cl⁻ (−1) and Cl⁺⁵ (+5) in NaClO₃."},
+      {q:"How does <b>chlorine purify water</b>? Give equation and active species.",a:"<span class='eq'>Cl₂ + H₂O ⇌ H⁺ + Cl⁻ + HOCl</span>Active species: <b>HOCl</b> (hypochlorous acid) and <b>ClO⁻</b> — these kill bacteria.<br>An alkali is added to reduce acidity.<br>Benefits: kills pathogens, prevents algae growth, persistent protection. Risks: toxic Cl₂, can form carcinogenic compounds with organic matter."}
+    ]
+  },
+  {
+    topic: "Topic 12 · N & S",
+    level: "as",
+    cards: [
+      {q:"Why is <b>nitrogen gas unreactive</b>?",a:"<div class='explain'><b>Two reasons:</b><br>1. The N≡N triple bond is very strong (~945 kJ mol⁻¹) → large activation energy to break it.<br>2. The N≡N bond is non-polar and not easily polarisable → electrophiles and nucleophiles are not attracted → unlikely to react.</div>"},
+      {q:"Explain the <b>basicity of ammonia</b> using Brønsted–Lowry theory.",a:"NH₃ is a <b>Brønsted–Lowry base</b> — it <b>accepts H⁺</b>.<br><span class='eq'>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</span>The lone pair on N forms a <b>dative (coordinate) bond</b> with H⁺, producing NH₄⁺. OH⁻ produced gives the basic character. NH₃ is a <b>weak base</b> (partially ionises)."},
+      {q:"How is ammonia <b>displaced from its salts</b>? Give equations.",a:"Heat ammonium salt with an alkali:<br><span class='eq'>NH₄⁺ + OH⁻ → NH₃ + H₂O</span>e.g. <span class='eq'>NH₄Cl + NaOH → NH₃ + H₂O + NaCl</span><span class='eq'>2NH₄Cl + Ca(OH)₂ → 2NH₃ + 2H₂O + CaCl₂</span>"},
+      {q:"How are <b>oxides of nitrogen</b> formed and how are they removed by catalytic converters?",a:"<b>Formation</b> (high temp/pressure in engines or lightning):<br><span class='eq'>N₂ + O₂ → 2NO</span><b>Removal</b> (catalytic converter — Rh/Pt on honeycomb):<br><span class='eq'>2NO + 2CO → N₂ + 2CO₂</span>"},
+      {q:"What is <b>PAN</b> and how is it formed?",a:"PAN = <b>peroxyacetyl nitrate</b>.<br>Formed when NO and NO₂ (atmospheric) react with <b>unburned hydrocarbons</b> from vehicle exhausts in sunlight → <b>photochemical smog</b> → respiratory problems."},
+      {q:"Explain the <b>catalytic role of NO₂</b> in acid rain formation.",a:"<span class='eq'>SO₂ + NO₂ → SO₃ + NO</span><span class='eq'>2NO + O₂ → 2NO₂</span> <span class='cond'>(regenerates catalyst)</span><span class='eq'>SO₃ + H₂O → H₂SO₄</span> <span class='obs'>Acid rain</span>NO₂ acts as a <b>catalyst</b> for the oxidation of SO₂ → SO₃."},
+      {q:"How is <b>sulfur dioxide</b> produced and what damage does acid rain cause?",a:"<span class='eq'>S + O₂ → SO₂</span> <span class='cond'>(combustion of sulfur-containing fossil fuels)</span>Acid rain effects:<br>• Corrosion of limestone buildings/statues.<br>• Acidification of lakes/rivers → ecosystem damage.<br>• Damage to vegetation."}
+    ]
+  },
+  {
+    topic: "Topic 27 · Group 2 (A-level)",
+    level: "al",
+    cards: [
+      {q:"<b>Explain</b> (in terms of charge density and polarisation) why thermal stability of Group 2 carbonates/nitrates increases down the group.",a:"<div class='explain'>Smaller cations at the top of Group 2 have <b>higher charge density</b> (same 2+ charge in a smaller volume) → stronger polarising power → the large anion (CO₃²⁻ or NO₃⁻) is more distorted.<br>A more polarised anion requires <b>less heat</b> to decompose → lower thermal stability.<br>Larger cations lower in the group are worse at polarising → more heat needed → <b>greater thermal stability</b>.</div>"},
+      {q:"Define and explain <b>enthalpy change of hydration</b> and <b>lattice enthalpy</b> in the context of Group 2 solubility.",a:"<b>Lattice enthalpy</b>: energy required to completely separate one mole of ionic lattice into gaseous ions (endothermic).<br><b>Enthalpy change of hydration</b>: energy released when one mole of gaseous ions is surrounded by water molecules (exothermic).<br><div class='explain'>ΔH<sub>sol</sub> = lattice enthalpy + hydration enthalpy.<br>The more exothermic ΔH<sub>sol</sub> is, the more soluble the compound.</div>"}
+    ]
+  },
+  {
+    topic: "Topic 28 · Transition Elements",
+    level: "al",
+    cards: [
+      {q:"Define a <b>transition element</b>.",a:"A <b>d-block element</b> that forms <b>one or more stable ions with incomplete d orbitals</b>.<br><span class='obs'>Sc and Zn are d-block but NOT transition elements: Sc³⁺ has empty d subshell; Zn²⁺ has full d subshell (3d¹⁰).</span>"},
+      {q:"Give the electron configurations of <b>Cr</b> and <b>Cu</b> atoms and explain why they are anomalous.",a:"<b>Cr</b>: [Ar] 3d⁵ 4s¹ (not 3d⁴ 4s²)<br><b>Cu</b>: [Ar] 3d¹⁰ 4s¹ (not 3d⁹ 4s²)<br><div class='explain'>Half-filled (Cr) and fully-filled (Cu) d subshells are extra stable → one 4s electron moves to 3d to achieve this configuration.</div>"},
+      {q:"Why do transition metals have <b>variable oxidation states</b>?",a:"<div class='explain'>The 3d and 4s orbitals have <b>very similar energies</b> → a relatively similar amount of energy is required to remove different numbers of electrons from either subshell → multiple stable ions are possible.</div>Remember: 4s electrons are removed <b>before</b> 3d electrons when forming ions."},
+      {q:"Why do transition metals act as <b>catalysts</b>?",a:"<div class='explain'>Two reasons:<br>1. <b>Variable oxidation states</b> → can provide alternative reaction pathways by being oxidised/reduced and then regenerated.<br>2. <b>Vacant d orbitals</b> that are energetically accessible → can form dative bonds with ligands/reactants (adsorption of reactants onto surface).</div>"},
+      {q:"Define: <b>ligand</b>, <b>complex</b>, <b>coordination number</b>.",a:"<b>Ligand</b>: a species with a lone pair of electrons that forms a dative covalent bond to a central metal atom/ion.<br><b>Complex</b>: a molecule or ion consisting of a central metal atom/ion surrounded by one or more ligands.<br><b>Coordination number</b>: the number of dative bonds formed with the central metal ion."},
+      {q:"Distinguish: <b>monodentate</b>, <b>bidentate</b>, and <b>polydentate</b> ligands. Give examples.",a:"<b>Monodentate</b>: forms 1 coordinate bond. Examples: H₂O, NH₃, Cl⁻, CN⁻.<br><b>Bidentate</b>: forms 2 coordinate bonds. Examples: 1,2-diaminoethane (en), ethanedioate (C₂O₄²⁻).<br><b>Polydentate</b>: forms many bonds. Example: EDTA⁴⁻ (forms 6 bonds)."},
+      {q:"What are the <b>geometries</b> of transition metal complexes?",a:"<b>Linear</b> (coord. no. 2): bond angle 180°. e.g. [Ag(NH₃)₂]⁺<br><b>Tetrahedral</b> (coord. no. 4): bond angle 109.5°. e.g. [CuCl₄]²⁻<br><b>Square planar</b> (coord. no. 4): bond angle 90°. e.g. cisplatin [Pt(NH₃)₂Cl₂]<br><b>Octahedral</b> (coord. no. 6): bond angles 90°. e.g. [Cu(H₂O)₆]²⁺<br><span class='cond'>Small ligands (H₂O, NH₃) → 6 fit → octahedral. Large ligands (Cl⁻) → 4 fit → tetrahedral.</span>"},
+      {q:"Reactions of <b>Cu²⁺</b> with water, NH₃, OH⁻, and Cl⁻ — equations and observations.",a:"With H₂O: <span class='eq'>Cu²⁺ + 6H₂O → [Cu(H₂O)₆]²⁺</span> <span class='obs'>Blue solution</span>With NH₃ (limited): <span class='eq'>[Cu(H₂O)₆]²⁺ + 2NH₃ → [Cu(H₂O)₄(OH)₂] + 2NH₄⁺</span> <span class='obs'>Light blue ppt</span>With excess NH₃: <span class='eq'>[Cu(H₂O)₄(OH)₂] + 4NH₃ → [Cu(NH₃)₄(H₂O)₂]²⁺ + 2H₂O + 2OH⁻</span> <span class='obs'>Dark blue solution</span>With OH⁻: <span class='eq'>[Cu(H₂O)₆]²⁺ + 2OH⁻ → [Cu(H₂O)₄(OH)₂] + 2H₂O</span> <span class='obs'>Light blue ppt</span>With Cl⁻: <span class='eq'>[Cu(H₂O)₆]²⁺ + 4Cl⁻ → [CuCl₄]²⁻ + 6H₂O</span> <span class='obs'>Blue sol → yellow sol (octahedral → tetrahedral)</span>"},
+      {q:"Reactions of <b>Co²⁺</b> with water, NH₃, OH⁻, and Cl⁻ — equations and observations.",a:"With H₂O: <span class='eq'>Co²⁺ + 6H₂O → [Co(H₂O)₆]²⁺</span> <span class='obs'>Pink solution</span>With NH₃ (limited): <span class='eq'>[Co(H₂O)₆]²⁺ + 2NH₃ → [Co(H₂O)₄(OH)₂] + 2NH₄⁺</span> <span class='obs'>Pink sol → blue ppt</span>With excess NH₃: <span class='eq'>[Co(H₂O)₄(OH)₂] + 6NH₃ → [Co(NH₃)₆]²⁺ + 4H₂O + 2OH⁻</span> <span class='obs'>Blue ppt → yellow-brown sol → oxidised in air to [Co(NH₃)₆]³⁺ (red-brown)</span>With OH⁻: <span class='eq'>[Co(H₂O)₆]²⁺ + 2OH⁻ → [Co(H₂O)₄(OH)₂] + 2H₂O</span> <span class='obs'>Pink sol → blue ppt</span>With Cl⁻: <span class='eq'>[Co(H₂O)₆]²⁺ + 4Cl⁻ → [CoCl₄]²⁻ + 6H₂O</span> <span class='obs'>Pink sol → blue sol</span>"},
+      {q:"<b>Explain</b> why transition metal complexes are <b>coloured</b>.",a:"<div class='explain'>1. In an isolated metal ion, all five d orbitals are <b>degenerate</b> (same energy).<br>2. When ligands bond, their electric fields cause the d orbitals to <b>split into two sets</b> of different energies.<br>3. When visible light strikes the complex, an electron is <b>promoted</b> from the lower to the higher d set, absorbing a specific frequency/colour.<br>4. The remaining (transmitted/reflected) frequencies combine to give the <b>complementary colour</b> that we observe.<br>5. The size of the energy gap ΔE depends on the ligand → different ligands → different colours absorbed → different colours seen.</div>"},
+      {q:"How does <b>d-orbital splitting</b> differ between octahedral and tetrahedral complexes?",a:"<b>Octahedral</b>: d orbitals split into <b>2 higher</b> (pointing at ligands) and <b>3 lower</b>. Larger energy gap ΔE.<br><b>Tetrahedral</b>: d orbitals split into <b>3 higher</b> and <b>2 lower</b>. Smaller ΔE (orbitals don't point directly at ligands).<br><span class='cond'>Larger ΔE → higher frequency light absorbed → different colour.</span>"},
+      {q:"Colours of Cu²⁺ complexes with different ligands — what does this show?",a:"<span class='eq'>[Cu(H₂O)₆]²⁺ → blue solution</span><span class='eq'>[CuCl₄]²⁻ → yellow solution</span><span class='eq'>[Cu(NH₃)₄(H₂O)₂]²⁺ → dark blue solution</span><div class='explain'>Different ligands produce different energy gaps (ΔE) → different frequencies of light absorbed → different complementary colours observed.</div>"},
+      {q:"What is <b>ligand exchange</b> and what factors determine the outcome?",a:"Ligand exchange (substitution) is when one ligand replaces another in a complex.<br>Coordination number and shape are <b>maintained</b> if ligands are similar size/charge.<br>Shape changes if ligand size differs (e.g. H₂O → Cl⁻: octahedral → tetrahedral, coord. no. 6 → 4).<br><div class='explain'>In competing equilibria, the reaction that forms the <b>most stable complex</b> (largest K<sub>stab</sub>) is favoured.</div>"},
+      {q:"Define <b>K<sub>stab</sub></b> and write its expression for [Cu(NH₃)₄(H₂O)₂]²⁺.",a:"K<sub>stab</sub> is the <b>equilibrium constant</b> for the formation of a complex ion from its constituent ions/molecules in solution.<br><span class='eq'>[Cu(H₂O)₆]²⁺ + 4NH₃ ⇌ [Cu(NH₃)₄(H₂O)₂]²⁺ + 4H₂O</span>K<sub>stab</sub> = [Cu(NH₃)₄(H₂O)₂]²⁺ / ([Cu(H₂O)₆]²⁺ [NH₃]⁴)<br><span class='cond'>Water concentration is not included (solvent, in excess). Larger K<sub>stab</sub> = more stable complex.</span>"},
+      {q:"<b>Cis–trans isomerism</b> in transition metal complexes — explain and give examples.",a:"Occurs in <b>square planar</b> and <b>octahedral</b> complexes with two types of ligand.<br><b>Cis</b>: like ligands are adjacent (90°). <b>Trans</b>: like ligands are opposite (180°).<br>Square planar example: cisplatin [Pt(NH₃)₂Cl₂] (cis) vs transplatin (trans).<br>Octahedral example: [Co(NH₃)₄(H₂O)₂]²⁺"},
+      {q:"<b>Optical isomerism</b> in transition metal complexes — when does it arise?",a:"Occurs in <b>octahedral complexes with three bidentate ligands</b> (or two bidentate + two monodentate in certain arrangements).<br>The two optical isomers are <b>non-superimposable mirror images</b>.<br>Example: [Ni(en)₃]²⁺ where en = 1,2-diaminoethane."},
+      {q:"What is <b>cisplatin</b> and how does it work as an anticancer drug?",a:"Cisplatin = cis-[Pt(NH₃)₂Cl₂], square planar complex.<br><b>Mechanism:</b><br>• Cl⁻ ligands are replaced by N atoms from guanine bases in DNA (coordinate bonds).<br>• Two guanine bases from different DNA strands both bond to Pt → kink in DNA helix.<br>• Kink prevents correct DNA replication → cancerous cells cannot reproduce.<br><b>Side effects:</b> also damages healthy rapidly-dividing cells (hair, blood) → hair loss, immune suppression, kidney damage.<br>Minimised by small doses and direct targeting of the tumour."},
+      {q:"<b>MnO₄⁻ / Fe²⁺</b> redox titration — half equations and overall equation.",a:"<span class='eq'>Fe²⁺ → Fe³⁺ + e⁻</span><span class='eq'>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</span>Overall (×5 Fe, ×1 Mn):<span class='eq'>5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O</span><span class='obs'>Purple → colourless; end point = permanent pale pink.</span>"},
+      {q:"<b>MnO₄⁻ / C₂O₄²⁻</b> redox titration — half equations and overall equation.",a:"<span class='eq'>C₂O₄²⁻ → 2CO₂ + 2e⁻</span><span class='eq'>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</span>Overall (×5 oxalate, ×2 permanganate):<span class='eq'>2MnO₄⁻ + 16H⁺ + 5C₂O₄²⁻ → 10CO₂ + 2Mn²⁺ + 8H₂O</span>"},
+      {q:"<b>Cu²⁺ / I⁻</b> redox reaction — equation.",a:"<span class='eq'>2Cu²⁺ + 4I⁻ → 2CuI + I₂</span>Cu²⁺ is reduced to Cu⁺; I⁻ is oxidised to I₂.<br><span class='obs'>Brown iodine produced. Titrate with thiosulfate to find I₂ amount → find Cu²⁺.</span>"},
+      {q:"Why is <b>dilute H₂SO₄</b> (not HCl or HNO₃) used to acidify redox titrations?",a:"<b>Dilute H₂SO₄</b>: strong acid (provides H⁺), not an oxidising agent, does not react with the titrants.<br><b>HCl</b> avoided: reacts with oxidising agent (MnO₄⁻) → Cl₂ gas → alters volumes.<br><b>HNO₃</b> avoided: itself an oxidising agent → interferes.<br><b>Concentrated H₂SO₄</b>: also an oxidising agent → unwanted reactions."},
+      {q:"How do you predict the <b>feasibility of a redox reaction</b> using E° values?",a:"The species with the <b>more positive E°</b> (more easily reduced) acts as the oxidising agent.<br>The species with the <b>more negative E°</b> is oxidised.<br><div class='explain'>A reaction is feasible if the overall E°<sub>cell</sub> = E°<sub>reduced</sub> − E°<sub>oxidised</sub> is <b>positive</b>.</div>Example: Cu²⁺ (E° = +0.15 V) will oxidise Cr²⁺ (E° = −0.41 V) because Cu²⁺ has the higher E°."},
+      {q:"Potassium <b>dichromate(VI)</b> as a redox titrant — half equation and titration observations.",a:"<span class='eq'>Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O</span><span class='obs'>Orange solution → green Cr³⁺. End point: flask solution becomes discoloured as orange titrant no longer turns green.</span>Acidified with dilute H₂SO₄."}
+    ]
+  }
+];
+
+// ─── BROWSE ───────────────────────────────────────────────
+let bFilter='all', bSearch='';
+let modalFlat=[]; let modalIdx=0;
+
+function setFilter(btn, f) {
+  bFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBrowse();
+}
+document.getElementById('searchInput').addEventListener('input', e=>{bSearch=e.target.value.toLowerCase();renderBrowse();});
+
+function stripHtml(h){return h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');}
+
+function renderBrowse(){
+  const out=document.getElementById('output');
+  let tot=0, html='';
+  modalFlat=[];
+  DATA.forEach((s,si)=>{
+    const filtered=s.cards.map((c,ci)=>({c,ci})).filter(({c})=>{
+      const lok=bFilter==='all'||(bFilter==='as'&&s.level==='as')||(bFilter==='al'&&s.level==='al');
+      const sq=stripHtml(c.q).toLowerCase(), sa=stripHtml(c.a).toLowerCase();
+      const sok=!bSearch||sq.includes(bSearch)||sa.includes(bSearch);
+      return lok&&sok;
+    });
+    if(!filtered.length) return;
+    tot+=filtered.length;
+    const lvl=s.level==='as'?'level-as':'level-al';
+    const ll=s.level==='as'?'AS':'A2';
+    html+=`<div class="topic-section"><div class="topic-header"><span>${s.topic}</span><span class="level-tag ${lvl}">${ll}</span><div class="topic-divider"></div></div><div class="cards-grid">`;
+    filtered.forEach(({c,ci})=>{
+      const flatIdx=modalFlat.length;
+      modalFlat.push({si,ci,c,topic:s.topic});
+      const qText=stripHtml(c.q);
+      html+=`<div class="card-pill" onclick="openModal(${flatIdx})"><span class="card-pill-q">${c.q}</span></div>`;
+    });
+    html+=`</div></div>`;
+  });
+  if(!tot) html=`<div class="no-results">No cards match your search.</div>`;
+  document.getElementById('countBar').textContent=`${tot} card${tot!==1?'s':''} shown`;
+  out.innerHTML=html;
+}
+
+// ─── MODAL ────────────────────────────────────────────────
+function openModal(idx){
+  modalIdx=idx;
+  renderModal();
+  document.getElementById('modalBg').classList.add('open');
+}
+function renderModal(){
+  const m=modalFlat[modalIdx];
+  document.getElementById('mTopic').textContent=m.topic;
+  document.getElementById('mQuestion').innerHTML=m.c.q;
+  document.getElementById('mAnswer').innerHTML=m.c.a;
+  document.getElementById('mCounter').textContent=`${modalIdx+1} / ${modalFlat.length}`;
+  document.getElementById('mPrev').disabled=modalIdx===0;
+  document.getElementById('mNext').disabled=modalIdx===modalFlat.length-1;
+}
+function modalNav(d){
+  modalIdx=Math.max(0,Math.min(modalFlat.length-1,modalIdx+d));
+  renderModal();
+}
+document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('modalBg').classList.remove('open'));
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target===e.currentTarget)document.getElementById('modalBg').classList.remove('open');});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.getElementById('modalBg').classList.remove('open');
+  if(document.getElementById('modalBg').classList.contains('open')){
+    if(e.key==='ArrowLeft')modalNav(-1);
+    if(e.key==='ArrowRight')modalNav(1);
+  }
+});
+
+// ─── PAGE SWITCH ──────────────────────────────────────────
+let setupBuilt=false;
+function switchPage(p,btn){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  btn.classList.add('active');
+  if(p==='test'&&!setupBuilt)buildSetup();
+}
+
+// ─── TEST STATE ───────────────────────────────────────────
+let testMode='random',testCount=10,selectedTopics=new Set();
+let testQueue=[],curIdx=0,results=[],liveC=0,liveP=0,liveW=0,liveS=0;
+
+function buildSetup(){
+  setupBuilt=true;
+  selectedTopics=new Set(DATA.map((_,i)=>i));
+  document.getElementById('topicSelectGrid').innerHTML=DATA.map((s,i)=>`
+    <div class="topic-checkbox checked" id="tc-${i}" onclick="toggleTopic(${i})">
+      <div class="topic-check-box"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="topic-check-name">${s.topic}</span>
+      <span class="topic-check-count">${s.cards.length}</span>
+      <span class="level-tag ${s.level==='as'?'level-as':'level-al'}">${s.level.toUpperCase()}</span>
+    </div>`).join('');
+  updateStartBtn();
+}
+function toggleTopic(i){
+  const el=document.getElementById('tc-'+i);
+  if(selectedTopics.has(i)){selectedTopics.delete(i);el.classList.remove('checked');}
+  else{selectedTopics.add(i);el.classList.add('checked');}
+  updateStartBtn();
+}
+function selectAllTopics(v){
+  DATA.forEach((_,i)=>{
+    const el=document.getElementById('tc-'+i);
+    if(v){selectedTopics.add(i);el.classList.add('checked');}
+    else{selectedTopics.delete(i);el.classList.remove('checked');}
+  });
+  updateStartBtn();
+}
+function selectMode(el,mode){
+  testMode=mode;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('topic-select-section').style.display=mode==='topic'?'block':'none';
+  updateStartBtn();
+}
+function selectCount(el,n){
+  testCount=n;
+  document.querySelectorAll('[data-count]').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function getPool(){
+  let pool=[];
+  DATA.forEach((s,si)=>s.cards.forEach((c,ci)=>{
+    if(testMode==='topic'&&!selectedTopics.has(si))return;
+    pool.push({si,ci,c,topic:s.topic});
+  }));
+  return pool;
+}
+function updateStartBtn(){
+  const pool=getPool();
+  document.getElementById('startTestBtn').disabled=pool.length===0;
+  document.getElementById('startTestBtn').textContent=pool.length===0?'Select at least one topic →':'Start Test →';
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startTest(){
+  let pool=shuffle(getPool());
+  if(testCount!=='all') pool=pool.slice(0,testCount);
+  testQueue=pool;
+  curIdx=0;results=[];liveC=0;liveP=0;liveW=0;liveS=0;
+  document.getElementById('test-setup').style.display='none';
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.add('active');
+  showCard();
+}
+function showCard(){
+  const card=testQueue[curIdx];
+  document.getElementById('quizProgressBar').style.width=`${(curIdx/testQueue.length)*100}%`;
+  document.getElementById('quizCounter').textContent=`Question ${curIdx+1} of ${testQueue.length}`;
+  document.getElementById('quizScoreLive').textContent=`✓ ${liveC}  ≈ ${liveP}  ✗ ${liveW}`;
+  document.getElementById('quizTopicTag').textContent=card.topic;
+  document.getElementById('quizTerm').innerHTML=card.c.q;
+  document.getElementById('quizTextarea').value='';
+  document.getElementById('quizTextarea').disabled=false;
+  document.getElementById('feedbackPanel').style.display='none';
+  document.getElementById('feedbackPanel').className='feedback-panel';
+  document.getElementById('btnSubmit').style.display='block';
+  document.getElementById('btnSkip').style.display='block';
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('quizTextarea').focus();
+}
+function stripHtmlSimple(h){return h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();}
+function scoreAnswer(userAns,modelHtml){
+  const model=stripHtmlSimple(modelHtml).toLowerCase();
+  const user=userAns.toLowerCase().trim();
+  if(!user) return 'skipped';
+  // Extract key words from model (bold tags and chemical symbols)
+  const bolds=[];
+  let m; const re=/<b>(.*?)<\/b>/gi;
+  let tmp=modelHtml;
+  while((m=re.exec(tmp))!==null) bolds.push(m[1].toLowerCase().replace(/<[^>]+>/g,''));
+  const keywords=bolds.length?bolds:model.split(' ').filter(w=>w.length>4).slice(0,6);
+  const hits=keywords.filter(kw=>user.includes(kw)).length;
+  const ratio=keywords.length?hits/keywords.length:0;
+  if(ratio>=0.6) return 'correct';
+  if(ratio>=0.25) return 'partial';
+  return 'wrong';
+}
+function submitAnswer(){
+  const card=testQueue[curIdx];
+  const ans=document.getElementById('quizTextarea').value;
+  const verdict=scoreAnswer(ans,card.c.a);
+  results.push({card,userAns:ans,verdict});
+  if(verdict==='correct')liveC++;
+  else if(verdict==='partial')liveP++;
+  else if(verdict==='wrong')liveW++;
+  else liveS++;
+  showFeedback(verdict,card.c.a);
+}
+function skipCard(){
+  const card=testQueue[curIdx];
+  results.push({card,userAns:'',verdict:'skipped'});
+  liveS++;
+  showFeedback('skipped',card.c.a);
+}
+function showFeedback(verdict,modelHtml){
+  document.getElementById('quizTextarea').disabled=true;
+  document.getElementById('btnSubmit').style.display='none';
+  document.getElementById('btnSkip').style.display='none';
+  document.getElementById('btnNext').style.display='block';
+  const icons={correct:'✓ Correct',partial:'≈ Partial credit',wrong:'✗ Incorrect',skipped:'— Skipped'};
+  document.getElementById('feedbackVerdict').textContent=icons[verdict];
+  document.getElementById('feedbackModel').innerHTML=modelHtml;
+  const fp=document.getElementById('feedbackPanel');
+  fp.className='feedback-panel '+verdict;
+  fp.style.display='block';
+  document.getElementById('quizScoreLive').textContent=`✓ ${liveC}  ≈ ${liveP}  ✗ ${liveW}`;
+}
+function nextCard(){
+  curIdx++;
+  if(curIdx>=testQueue.length){showResults();return;}
+  showCard();
+}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.key==='Enter'){
+    if(document.getElementById('btnSubmit').style.display!=='none') submitAnswer();
+    else if(document.getElementById('btnNext').style.display!=='none') nextCard();
+  }
+});
+
+function showResults(){
+  document.getElementById('quiz-screen').classList.remove('active');
+  const rs=document.getElementById('results-screen');
+  rs.classList.add('active');
+  const total=results.length;
+  const pct=total?Math.round(((liveC+liveP*0.5)/total)*100):0;
+  document.getElementById('resultsPct').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=liveC;
+  document.getElementById('resPartial').textContent=liveP;
+  document.getElementById('resWrong').textContent=liveW;
+  document.getElementById('resSkipped').textContent=liveS;
+  document.getElementById('quizProgressBar').style.width='100%';
+  let html='';
+  results.forEach((r,i)=>{
+    const dotClass={correct:'rv-correct',partial:'rv-partial',wrong:'rv-wrong',skipped:'rv-skipped'}[r.verdict];
+    const qText=stripHtmlSimple(r.card.c.q);
+    html+=`<div class="result-item" id="ri-${i}">
+      <div class="result-item-header" onclick="toggleResult(${i})">
+        <div class="result-verdict-dot ${dotClass}"></div>
+        <div class="result-term">${qText.substring(0,80)}${qText.length>80?'…':''}</div>
+        <div class="result-chevron">⌄</div>
+      </div>
+      <div class="result-detail">
+        <div class="small-label">Your answer</div>
+        <div class="your-answer-box">${r.userAns||'(skipped)'}</div>
+        <div class="small-label">Model answer</div>
+        <div class="model-answer-box">${r.card.c.a}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('resultsList').innerHTML=html;
+}
+function toggleResult(i){
+  const el=document.getElementById('ri-'+i);
+  el.classList.toggle('open');
+}
+function retryMissed(){
+  const missed=results.filter(r=>r.verdict==='wrong'||r.verdict==='skipped').map(r=>r.card);
+  if(!missed.length){alert('No missed or skipped cards!');return;}
+  testQueue=shuffle(missed);
+  curIdx=0;results=[];liveC=0;liveP=0;liveW=0;liveS=0;
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.add('active');
+  showCard();
+}
+function showSetup(){
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.remove('active');
+  document.getElementById('test-setup').style.display='block';
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+renderBrowse();
+</script>
+</body>
+</html>
